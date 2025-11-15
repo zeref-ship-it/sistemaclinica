@@ -1,0 +1,197 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+h1 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+}
+
+h1::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff0000, #cc0000);
+    margin: 15px auto;
+    border-radius: 2px;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+button { 
+    padding: 18px 20px;
+    cursor: pointer;
+    background: linear-gradient(145deg, #ff0000, #cc0000);
+    color: white;
+    border: 2px solid #ff0000;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    background: linear-gradient(145deg, #cc0000, #990000);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+button small {
+    display: block;
+    font-size: 11px;
+    margin-top: 5px;
+    opacity: 0.9;
+    font-weight: normal;
+}
+
+#titulo-consulta {
+    text-align: center;
+    margin: 30px 0;
+}
+
+#titulo-consulta h2 {
+    color: #ff0000;
+    font-size: 1.8em;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.table-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(255, 0, 0, 0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+table { 
+    border-collapse: collapse; 
+    width: 100%; 
+    background: white;
+}
+
+th, td { 
+    border: 1px solid #e0e0e0; 
+    padding: 15px;
+    text-align: left;
+    color: #1a1a1a;
+}
+
+th { 
+    background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid #ff0000;
+}
+
+tr:nth-child(even) {
+    background: #f8f8f8;
+}
+
+tr:hover {
+    background: #ffe6e6;
+    transition: background 0.2s ease;
+}
+
+td {
+    font-size: 14px;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+}
+
+.error {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+/* Animação de entrada */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .botoes {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+    }
+    
+    button {
+        padding: 15px 10px;
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

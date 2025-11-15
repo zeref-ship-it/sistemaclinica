@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Clínica Médica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .consultas-menu {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .consultas-menu h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .btn-consulta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-consulta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-consulta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: left 0.5s;
+        }
+
+        .btn-consulta:hover::before {
+            left: 100%;
+        }
+
+        .btn-number {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 5px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .results-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .results-header h2 {
+            color: #667eea;
+            font-size: 1.8em;
+        }
+
+        .btn-close {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-close:hover {
+            background: #ff3838;
+            transform: scale(1.05);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .error {
+            background: #ff4757;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .valor-destaque {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Sistema de Gestão Clínica Médica</h1>
+            <p class="subtitle">Painel de Controle e Relatórios Gerenciais</p>
+        </header>
+
+        <div class="dashboard" id="dashboard">
+            <div class="stat-card">
+                <h3>📋 Total de Pacientes</h3>
+                <div class="stat-value" id="totalPacientes">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>👨‍⚕️ Médicos Ativos</h3>
+                <div class="stat-value" id="totalMedicos">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>✅ Consultas Pagas</h3>
+                <div class="stat-value" id="totalConsultasPagas">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>⏳ Consultas Pendentes</h3>
+                <div class="stat-value" id="totalConsultasPendentes">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>💰 Faturamento Total</h3>
+                <div class="stat-value" id="faturamentoTotal">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>🏥 Especialidades</h3>
+                <div class="stat-value" id="totalEspecialidades">-</div>
+            </div>
+        </div>
+
+        <div class="consultas-menu">
+            <h2>📊 Relatórios e Consultas Avançadas</h2>
+            <div class="btn-grid">
+                <button class="btn-consulta" onclick="carregarConsulta(1)">
+                    <span class="btn-number">01</span>
+                    Pacientes em Múltiplas Especialidades
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(2)">
+                    <span class="btn-number">02</span>
+                    Médicos com Faturamento Acima da Média
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(3)">
+                    <span class="btn-number">03</span>
+                    Consultas Pagas por Convênio (Unimed/Amil)
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(4)">
+                    <span class="btn-number">04</span>
+                    Médicos com Mais Atendimentos por Convênio
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(5)">
+                    <span class="btn-number">05</span>
+                    Especialidades com Maior Faturamento
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(6)">
+                    <span class="btn-number">06</span>
+                    Médicos Sem Consultas na Próxima Semana
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(7)">
+                    <span class="btn-number">07</span>
+                    Pacientes Atendidos por Vários Médicos
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(8)">
+                    <span class="btn-number">08</span>
+                    Faturamento Total por Convênio
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(9)">
+                    <span class="btn-number">09</span>
+                    Volume de Consultas por Dia da Semana
+                </button>
+                <button class="btn-consulta" onclick="carregarConsulta(10)">
+                    <span class="btn-number">10</span>
+                    Média de Consultas por Paciente
+                </button>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection">
+            <div class="results-header">
+                <h2 id="resultsTitle">Resultados</h2>
+                <button class="btn-close" onclick="fecharResultados()">✕ Fechar</button>
+            </div>
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Carregar dashboard ao iniciar
+        window.onload = () => {
+            carregarDashboard();
+        };
+
+        async function carregarDashboard() {
+            try {
+                const resp = await fetch('http://localhost:3000/dashboard');
+                const data = await resp.json();
+                
+                document.getElementById('totalPacientes').textContent = data.total_pacientes || 0;
+                document.getElementById('totalMedicos').textContent = data.total_medicos || 0;
+                document.getElementById('totalConsultasPagas').textContent = data.total_consultas_pagas || 0;
+                document.getElementById('totalConsultasPendentes').textContent = data.total_consultas_pendentes || 0;
+                document.getElementById('faturamentoTotal').textContent = formatarMoeda(data.faturamento_total || 0);
+                document.getElementById('totalEspecialidades').textContent = data.total_especialidades || 0;
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+            }
+        }
+
+        async function carregarConsulta(numero) {
+            const section = document.getElementById('resultsSection');
+            const content = document.getElementById('resultsContent');
+            const title = document.getElementById('resultsTitle');
+            
+            section.classList.add('active');
+            content.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando dados...</div>';
+            
+            const titulos = {
+                1: 'Pacientes em Múltiplas Especialidades',
+                2: 'Médicos com Faturamento Acima da Média',
+                3: 'Consultas Pagas por Convênio (Unimed/Amil)',
+                4: 'Médicos com Mais Atendimentos por Convênio',
+                5: 'Especialidades com Maior Faturamento',
+                6: 'Médicos Sem Consultas na Próxima Semana',
+                7: 'Pacientes Atendidos por Vários Médicos',
+                8: 'Faturamento Total por Convênio',
+                9: 'Volume de Consultas por Dia da Semana',
+                10: 'Média de Consultas por Paciente'
+            };
+            
+            title.textContent = titulos[numero];
+            
+            try {
+                const resp = await fetch(`http://localhost:3000/consulta${numero}`);
+                const data = await resp.json();
+                
+                if (data.erro) {
+                    content.innerHTML = `<div class="error">❌ Erro: ${data.erro}</div>`;
+                    return;
+                }
+                
+                if (data.length === 0 || (Array.isArray(data) && data.length === 0)) {
+                    content.innerHTML = '<div class="no-data">📭 Nenhum dado encontrado</div>';
+                    return;
+                }
+                
+                content.innerHTML = gerarTabela(data, numero);
+            } catch (error) {
+                content.innerHTML = `<div class="error">❌ Erro ao carregar dados: ${error.message}</div>`;
+            }
+        }
+
+        function gerarTabela(dados, numeroConsulta) {
+            if (!Array.isArray(dados) || dados.length === 0) {
+                return '<div class="no-data">📭 Nenhum dado encontrado</div>';
+            }
+            
+            const primeiroItem = dados[0];
+            const colunas = Object.keys(primeiroItem);
+            
+            let html = '<table><thead><tr>';
+            colunas.forEach(col => {
+                html += `<th>${formatarNomeColuna(col)}</th>`;
+            });
+            html += '</tr></thead><tbody>';
+            
+            dados.forEach(row => {
+                html += '<tr>';
+                colunas.forEach(col => {
+                    let valor = row[col];
+                    
+                    if (col.includes('valor') || col.includes('faturamento') || col.includes('ticket')) {
+                        valor = `<span class="valor-destaque">${formatarMoeda(valor)}</span>`;
+                    } else if (col.includes('percentual')) {
+                        valor = `${parseFloat(valor).toFixed(2)}%`;
+                    } else if (col === 'status_pagamento') {
+                        const badgeClass = valor === 'pago' ? 'badge-success' : valor === 'pendente' ? 'badge-warning' : 'badge-info';
+                        valor = `<span class="badge ${badgeClass}">${valor}</span>`;
+                    }
+                    
+                    html += `<td>${valor !== null && valor !== undefined ? valor : '-'}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            html += '</tbody></table>';
+            return html;
+        }
+
+        function formatarNomeColuna(nome) {
+            return nome
+                .replace(/_/g, ' ')
+                .replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function formatarMoeda(valor) {
+            if (!valor) return 'R$ 0,00';
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        function fecharResultados() {
+            document.getElementById('resultsSection').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
